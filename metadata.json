@@ -1,0 +1,6 @@
+{
+  "name": "Skyshift Arena VI",
+  "description": "Realistic 2D top-down air combat game with procedural terrain arenas, regenerative armor, aircraft upgrades, team battles, and real-time multiplayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

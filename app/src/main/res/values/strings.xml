@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Skyshift Arena VI</string>
+    <string name="hangar_subtitle">Tactical 2D Aerial Warfare</string>
+    <string name="action_launch_combat">Launch Combat</string>
+    <string name="action_multiplayer_lobby">Multiplayer Lobby</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="label_health">Health</string>
+    <string name="label_armor">Armor</string>
+    <string name="label_missile_cooldown">Missile Cooldown</string>
+    <string name="label_auto_aim">Auto Aim</string>
+    <string name="label_auto_evade">Auto Evade</string>
+    <string name="label_auto_shoot">Auto Shoot</string>
+</resources>

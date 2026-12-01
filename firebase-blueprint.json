@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated pilot profile and progression tier",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "callsign": { "type": "string", "description": "Pilot callsign (3-24 chars)" },
+        "personalMaxDifficulty": {
+          "type": "string",
+          "enum": ["NORMAL", "HARD", "VERY_HARD", "HELL", "NIGHTMARE"],
+          "description": "Highest unlocked solo difficulty tier"
+        },
+        "selectedAircraft": { "type": "string", "description": "Preferred aircraft ID" },
+        "totalKills": { "type": "integer", "description": "Lifetime kills" },
+        "totalScore": { "type": "integer", "description": "Lifetime combat score" },
+        "matchesPlayed": { "type": "integer", "description": "Total completed matches" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "callsign", "personalMaxDifficulty", "selectedAircraft", "totalKills", "totalScore", "matchesPlayed", "createdAt", "updatedAt"]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Completed match telemetry under user history",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID" },
+        "arena": { "type": "string", "description": "Arena type identifier" },
+        "mode": { "type": "string", "description": "Game mode identifier" },
+        "aircraft": { "type": "string", "description": "Aircraft used" },
+        "team": { "type": "string", "description": "Assigned team color" },
+        "kills": { "type": "integer", "description": "Match kills" },
+        "deaths": { "type": "integer", "description": "Match deaths" },
+        "score": { "type": "integer", "description": "Match score" },
+        "difficulty": { "type": "string", "description": "Effective difficulty played" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "arena", "mode", "aircraft", "team", "kills", "deaths", "score", "difficulty", "createdAt"]
+    },
+    "MatchRoom": {
+      "title": "MatchRoom",
+      "description": "Multiplayer room metadata with difficulty normalization and bot rules",
+      "type": "object",
+      "properties": {
+        "hostUserId": { "type": "string", "description": "Room host UID" },
+        "roomName": { "type": "string", "description": "Room title" },
+        "arena": { "type": "string", "description": "Selected arena" },
+        "mode": { "type": "string", "description": "Selected game mode" },
+        "effectiveDifficulty": {
+          "type": "string",
+          "enum": ["NORMAL", "HARD", "VERY_HARD", "HELL", "NIGHTMARE"],
+          "description": "Lowest member difficulty tier"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["WAITING", "ACTIVE", "FINISHED"],
+          "description": "Match lifecycle state"
+        },
+        "autoBalance": { "type": "boolean", "description": "Auto team balance toggle" },
+        "friendlyFire": { "type": "boolean", "description": "Friendly fire toggle (false default)" },
+        "minBots": { "type": "integer", "description": "Minimum bot count" },
+        "maxBots": { "type": "integer", "description": "Maximum bot count" },
+        "botsPerPlayer": { "type": "integer", "description": "Bot scaling factor" },
+        "dynamicBotReduction": { "type": "boolean", "description": "Reduce random bots on late join" },
+        "memberUids": { "type": "array", "description": "Joined human UIDs (<= 16)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["hostUserId", "roomName", "arena", "mode", "effectiveDifficulty", "status", "autoBalance", "friendlyFire", "minBots", "maxBots", "botsPerPlayer", "dynamicBotReduction", "memberUids", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII pilot leaderboard entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Pilot UID" },
+        "callsign": { "type": "string", "description": "Pilot callsign" },
+        "highScore": { "type": "integer", "description": "Best single-match score" },
+        "bestKills": { "type": "integer", "description": "Best single-match kills" },
+        "unlockedDifficulty": { "type": "string", "description": "Highest unlocked difficulty" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "callsign", "highScore", "bestKills", "unlockedDifficulty", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user pilot profile and difficulty progression"
+    },
+    "/users/{userId}/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Per-user match history records"
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/MatchRoom" },
+      "description": "Multiplayer room metadata supporting late join and difficulty normalization"
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Pilot leaderboard keyed by userId"
+    }
+  }
+}
